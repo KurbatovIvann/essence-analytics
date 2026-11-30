@@ -20,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # the site is closed: publish an empty site (every page returns 404)
-      - run: mkdir -p closed && printf 'User-agent: *\nDisallow: /\n' > closed/robots.txt
+      - run: |
+          mkdir -p closed
+          printf 'User-agent: *\nDisallow: /\n' > closed/robots.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
